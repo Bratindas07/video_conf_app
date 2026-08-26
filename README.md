@@ -3,8 +3,6 @@
 Stack: FastAPI · React (Vite) · Tailwind CSS · PostgreSQL · LiveKit (SFU) ·
 Framer Motion · anime.js
 
-## What's scaffolded so far
-
 **Backend (`/backend`)**
 - FastAPI app with async SQLAlchemy + Alembic migrations
 - JWT auth (access + refresh tokens), register/login/refresh endpoints
@@ -50,7 +48,7 @@ uvicorn app.main:app --reload
 ```
 
 ### 3. LiveKit
-Sign up at https://cloud.livekit.io (free tier is enough for this project).
+Sign up at https://cloud.livekit.io.
 Grab your API key, secret, and WS URL — drop them into `backend/.env` as
 `LIVEKIT_API_KEY`, `LIVEKIT_API_SECRET`, `LIVEKIT_URL`.
 
@@ -63,15 +61,3 @@ npm install
 # VITE_WS_URL=ws://localhost:8000
 npm run dev
 ```
-
-## Not yet built (next steps, in suggested order)
-1. Finish Google OAuth callback (Authlib) — stub is in `auth.py`
-2. Dashboard: list rooms the user already belongs to (currently create/join only)
-3. Call logs: mark `CallLog.started_at`/`ended_at` when a LiveKit room
-   webhook fires (LiveKit can POST room-started/room-finished events)
-4. Screen share UI polish — LiveKit's `VideoConference` component already
-   supports it, but you may want a custom control bar for a better demo
-5. Message edit/delete (schema already has `edited_at` on `Message`)
-6. Deploy: Postgres + FastAPI on Railway/Render, frontend on Vercel/Netlify
-   or same host; set `FRONTEND_ORIGIN` in backend `.env` to your deployed
-   frontend URL for CORS
